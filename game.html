@@ -104,6 +104,8 @@ svg{display:block}
 }
 .howto b.r{background:var(--red);width:auto;min-width:20px;height:19px;padding:0 7px;border-radius:99px;font-size:10px;letter-spacing:-.01em;vertical-align:middle;display:inline-flex;align-items:center}
 .nickbox{margin-top:20px}
+.nickbox + .nickbox{margin-top:12px}
+.nickbox .opt{font-weight:500;color:var(--faint);letter-spacing:0}
 .nickbox label{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
 .nickbox input,.reg input{
   width:100%;height:46px;padding:0 14px;border-radius:12px;
@@ -418,9 +420,10 @@ svg{display:block}
   margin:9px 0 0;padding-top:9px;border-top:1px solid var(--line-soft);
   font-size:10.5px;color:var(--muted);line-height:1.55;text-align:center;
 }
-.reg{display:flex;gap:6px;margin-top:9px}
+.reg{display:grid;gap:6px;margin-top:9px}
 .reg input{height:40px;font-size:12.5px}
-.reg button{flex:none;padding:0 14px;border-radius:10px;background:var(--espresso);color:#fff;font-size:12px;font-weight:700}
+.reg button{height:40px;border-radius:10px;background:var(--espresso);color:#fff;font-size:12.5px;font-weight:700}
+.reg .rank-note{margin:2px 0 0}
 
 .menu-line{
   margin:16px 2px 0;text-align:center;font-size:11.5px;line-height:1.7;color:var(--muted);
@@ -503,8 +506,13 @@ svg{display:block}
 
       <div class="nickbox">
         <label for="nickInput">닉네임</label>
-        <input id="nickInput" type="text" maxlength="14" placeholder="닉네임 또는 인스타 ID" autocomplete="off" autocapitalize="off" spellcheck="false">
-        <p class="hint">1등 선물을 위해 연락처 뒷4자리나 인스타 ID를 적어 주세요.</p>
+        <input id="nickInput" type="text" maxlength="14" placeholder="랭킹에 표시될 이름" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <p class="hint">실시간 전체 랭킹에 올라갑니다.</p>
+      </div>
+      <div class="nickbox">
+        <label for="contactInput">연락처 <span class="opt">선택</span></label>
+        <input id="contactInput" type="text" maxlength="30" placeholder="휴대폰 뒷4자리 또는 인스타 ID" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <p class="hint">1등 선물 안내에만 쓰고, 구글 시트에 비공개로 저장됩니다. 랭킹에는 공개되지 않아요.</p>
       </div>
 
       <button class="btn start" id="btnStart" type="button">영업 시작</button>
@@ -682,8 +690,10 @@ svg{display:block}
         <ol class="board" id="board"></ol>
         <button class="linkbtn" id="btnMoreRanks" type="button">TOP 10까지 보기</button>
         <div class="reg" id="regBox" hidden>
-          <input id="regNick" type="text" maxlength="14" placeholder="닉네임 또는 인스타 ID" autocomplete="off" spellcheck="false">
-          <button id="btnRegister" type="button">등록</button>
+          <input id="regNick" type="text" maxlength="14" placeholder="닉네임 (랭킹에 표시)" autocomplete="off" spellcheck="false">
+          <input id="regContact" type="text" maxlength="30" placeholder="연락처 뒷4자리 또는 인스타 ID (선택)" autocomplete="off" spellcheck="false">
+          <button id="btnRegister" type="button">기록 등록</button>
+          <p class="rank-note">연락처는 1등 선물 안내에만 쓰고, 랭킹에는 공개되지 않아요.</p>
         </div>
         <p class="rank-note" id="rankNote">현재 이 기기 기록 기준 · 전체 랭킹 연동 준비됨</p>
         <p class="gift-note">1등 선물 · 매장에서 드리는 작은 선물.<br>연락처 뒷4자리나 인스타 ID로 안내드립니다.</p>
@@ -720,9 +730,8 @@ svg{display:block}
 /* ============================================================
    설정 — 여기만 고치면 됩니다
    ============================================================ */
-// 실시간 랭킹을 쓰려면 Google Apps Script 웹앱 주소를 넣으세요.
-// 비워 두면 이 기기(localStorage) 기록으로만 순위를 매깁니다.
-var RANKING_API_URL = '';
+// 실시간 전체 랭킹 — Google Apps Script 웹앱 주소 (비우면 이 기기 기록만 사용)
+var RANKING_API_URL = 'https://script.google.com/macros/s/AKfycbwtuZcEvMacvR7XPGRgyrlHs1E1Md0AtSY_cUsFJOrUhBo5viT5abXaLsJC8Z1ZmDNt/exec';
 var GAME_URL  = 'https://akrsoalsgh-ship-it.github.io/stayalivecoffee/game.html';
 var HOME_URL  = 'https://akrsoalsgh-ship-it.github.io/stayalivecoffee/';
 var CFG = { duration:60, maxCustomers:3, feverEvery:5, feverTime:10, maxCup:6 };
@@ -800,7 +809,7 @@ var el = {
 /* ============================================================
    저장소
    ============================================================ */
-var LS = { best:'sa.game.best', bestMoney:'sa.game.bestMoney', nick:'sa.game.nick', muted:'sa.game.muted', ranks:'sa.game.ranks.v1' };
+var LS = { best:'sa.game.best', bestMoney:'sa.game.bestMoney', nick:'sa.game.nick', contact:'sa.game.contact', muted:'sa.game.muted', ranks:'sa.game.ranks.v1' };
 function lsGet(k, d){ try{ var v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } }
 function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
 function lsNum(k){ var n=Number(lsGet(k,0)); return isFinite(n)?n:0; }
@@ -875,7 +884,7 @@ var money=0, score=0, comboBonus=0, feverBonus=0, servedCount=0, combo=0, bestCo
 var timeLeft=CFG.duration, elapsed=0, feverUntil=0, feverOn=false;
 var orders=[], seq=0, selectedId=null;
 var spawnTimer=1.0, running=false, lastTs=0, rafId=0, tickedSecond=-1;
-var servedByMenu={}, nick='', myEntryId=null, myRank=null, globalMode=false;
+var servedByMenu={}, nick='', contact='', myEntryId=null, myRank=null, globalMode=false;
 var lastRun=null;
 var pendingRise=false, cupSurfaceY=40, cupSurfaceColor='#c9b8a4';
 
@@ -1525,58 +1534,89 @@ function localAddRank(entry){
 }
 function postScore(entry){
   if(!RANKING_API_URL){
-    return Promise.resolve({ list: localAddRank(entry), scope:'local' });
+    var l = localAddRank(entry);
+    return Promise.resolve({ list:l, scope:'local', rank:rankIndex(l, entry.nick)+1 });
   }
-  return fetch(RANKING_API_URL, {
-    method:'POST',
-    headers:{ 'Content-Type':'text/plain;charset=utf-8' },
-    body: JSON.stringify({ action:'submit', nick:entry.nick, score:entry.score, money:entry.money, served:entry.served, combo:entry.combo, ts:entry.ts })
-  }).then(function(r){ return r.json(); }).then(function(data){
-    if(data && Array.isArray(data.ranks)){
-      localAddRank(entry);
-      return { list: data.ranks, scope:'global' };
-    }
-    return { list: localAddRank(entry), scope:'local' };
-  }).catch(function(){
-    return { list: localAddRank(entry), scope:'local' };
+  var url = apiUrl({
+    action:'submit',
+    nick: entry.nick,
+    contact: entry.contact || '',
+    score: Math.max(0, Math.min(1000000, Math.round(entry.score))),
+    sales: Math.round(entry.money),
+    cups: entry.served
   });
+  return fetch(url, { method:'GET', cache:'no-store' })
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if(data && data.ok){
+        localAddRank(entry);
+        return { list: mapTop(data.top), scope:'global', rank: Number(data.rank)||null, total: Number(data.total)||null };
+      }
+      throw new Error('submit failed');
+    })
+    .catch(function(){
+      var list = localAddRank(entry);
+      return { list:list, scope:'local', rank:rankIndex(list, entry.nick)+1, failed:true };
+    });
 }
 function fetchRanks(){
   if(!RANKING_API_URL) return Promise.resolve({ list: loadRanks(), scope:'local' });
-  return fetch(RANKING_API_URL + '?action=list', { method:'GET' })
+  return fetch(RANKING_API_URL + '?action=rank', { method:'GET', cache:'no-store' })
     .then(function(r){ return r.json(); })
     .then(function(data){
-      if(data && Array.isArray(data.ranks)) return { list: data.ranks, scope:'global' };
-      return { list: loadRanks(), scope:'local' };
-    }).catch(function(){ return { list: loadRanks(), scope:'local' }; });
+      if(data && data.ok && Array.isArray(data.top)) return { list: mapTop(data.top), scope:'global', total: Number(data.total)||0 };
+      throw new Error('rank failed');
+    })
+    .catch(function(){ return { list: loadRanks(), scope:'local', failed:true }; });
+}
+function mapTop(top){
+  var arr = (top||[]).map(function(r,i){
+    return {
+      id: 'g'+(i+1)+'|'+String(r.nick||'')+'|'+Number(r.score||0),
+      nick: String(r.nick||''),
+      score: Number(r.score)||0,
+      money: Number(r.sales)||0,
+      served: Number(r.cups)||0,
+      time: r.time||''
+    };
+  });
+  arr.sort(function(a,b){ return b.score-a.score; });
+  return arr;
+}
+function apiUrl(params){
+  var q = new URLSearchParams();
+  for(var k in params){ if(params.hasOwnProperty(k)) q.append(k, params[k]==null?'':params[k]); }
+  return RANKING_API_URL + '?' + q.toString();
 }
 
 var rankLimit = 5;
 function initRanksUI(){
   var savedNick = lsGet(LS.nick,'');
   if(savedNick && !nick) nick = savedNick;
+  var savedContact = lsGet(LS.contact,'');
+  if(savedContact && !contact) contact = savedContact;
 
   if(nick && score>0){
     $('#regBox').hidden = true;
     var entry = {
       id: 'r'+Date.now()+Math.random().toString(36).slice(2,7),
-      nick: nick, score: score, money: money, served: servedCount, combo: bestCombo, ts: Date.now()
+      nick: nick, contact: contact, score: score, money: money, served: servedCount, combo: bestCombo, ts: Date.now()
     };
     myEntryId = entry.id;
+    myRank = null;
     postScore(entry).then(function(res){
       globalMode = (res.scope==='global');
       var list = res.list || [];
-      var pos = rankIndex(list, nick);
-      myRank = pos>=0 ? pos+1 : null;
-      if(pos>=0) myEntryId = list[pos].id || myEntryId;
-      paintRanks(list, res.scope);
+      myRank = res.rank || (rankIndex(list, nick)+1) || null;
+      paintRanks(list, res.scope, { total: res.total, failed: res.failed });
     });
   } else {
     $('#regBox').hidden = false;
-    $('#regNick').value='';
+    $('#regNick').value = '';
+    $('#regContact').value = contact || '';
     fetchRanks().then(function(res){
       globalMode=(res.scope==='global');
-      paintRanks(res.list, res.scope);
+      paintRanks(res.list, res.scope, { total: res.total, failed: res.failed });
     });
   }
 }
@@ -1591,12 +1631,16 @@ function rankIndex(list, nickName){
 function isMeRow(r){
   return !!nick && String(r.nick||'').trim().toLowerCase()===String(nick).trim().toLowerCase();
 }
-function paintRanks(list, scope){
+function paintRanks(list, scope, extra){
+  extra = extra || {};
   var isGlobal = scope==='global';
-  $('#rankScope').textContent = isGlobal ? '전체 랭킹' : '이 기기 기록';
-  $('#rankNote').textContent = isGlobal
-    ? '실시간 전체 랭킹입니다. 1등에게는 매장에서 드리는 작은 선물이 있어요.'
-    : '현재 이 기기 기록 기준 · 전체 랭킹 연동 준비됨';
+  globalMode = isGlobal;
+  $('#rankScope').textContent = isGlobal ? ('전체 ' + (extra.total!=null ? fmt(extra.total)+'명' : '랭킹')) : '이 기기 기록';
+  var note;
+  if(isGlobal) note = '실시간 전체 랭킹입니다. 1등에게는 매장에서 드리는 작은 선물이 있어요.';
+  else if(extra.failed) note = '전체 랭킹에 연결하지 못했어요. 지금은 이 기기 기록으로 보여드립니다.';
+  else note = '현재 이 기기 기록 기준 · 전체 랭킹 연동 준비됨';
+  $('#rankNote').textContent = note;
 
   if(score<=0 && nick){
     $('#myRank').innerHTML = '<span>이번 판은 0점이라 순위에 오르지 않았어요</span><b>—</b>';
@@ -1633,8 +1677,8 @@ function paintBoard(list, isGlobal){
       if(me) html += '<span class="tag">나</span>';
       html += '<span class="sc">'+fmt(r.score)+'<small>점</small></span></li>';
     }
-    if(myEntryId && myRank && myRank>top.length && list[myRank-1]){
-      var me=list[myRank-1];
+    if(myRank && myRank>top.length){
+      var me=list[myRank-1] || { nick:nick, score:score };
       html += '<li class="rk me"><span class="pos">'+myRank+'</span><span class="who">'+esc(me.nick)+'</span><span class="tag">나</span><span class="sc">'+fmt(me.score)+'<small>점</small></span></li>';
     }
   }
@@ -1692,15 +1736,23 @@ function paintIntro(){
   } else {
     $('#bestChip').innerHTML = '첫 판이면 바로 기록이 남아요';
   }
-  var list=loadRanks();
-  if(list.length){
-    var top=list.slice(0,3).map(function(r,i){ return (i+1)+'. '+esc(r.nick)+' '+fmt(r.score)+'점'; }).join(' &nbsp;·&nbsp; ');
-    $('#introRank').innerHTML = '명예의 전당 &nbsp;'+top;
-  } else {
-    $('#introRank').innerHTML = '명예의 전당이 비어 있어요';
-  }
+  $('#introRank').innerHTML = '명예의 전당 불러오는 중…';
+  fetchRanks().then(function(res){
+    var list = res.list || [];
+    if(list.length){
+      var top = list.slice(0,3).map(function(r,i){ return (i+1)+'. '+esc(r.nick)+' '+fmt(r.score)+'점'; }).join(' &nbsp;·&nbsp; ');
+      var more = (res.total && res.total>3) ? ' &nbsp;외 '+(res.total-3)+'명' : '';
+      $('#introRank').innerHTML = '명예의 전당 &nbsp;'+top+more;
+    } else if(res.scope==='global'){
+      $('#introRank').innerHTML = '명예의 전당이 비어 있어요 — 첫 번째 주인공이 되어 보세요';
+    } else {
+      $('#introRank').innerHTML = '명예의 전당이 비어 있어요';
+    }
+  });
   var saved=lsGet(LS.nick,'');
   if(saved) $('#nickInput').value=saved;
+  var savedC=lsGet(LS.contact,'');
+  if(savedC) $('#contactInput').value=savedC;
 }
 
 /* ============================================================
@@ -1708,10 +1760,14 @@ function paintIntro(){
    ============================================================ */
 function bind(){
   $('#btnStart').addEventListener('click', function(){
-    var v = $('#nickInput').value.trim().slice(0,14);
-    nick = v;
-    lsSet(LS.nick, v);
+    nick = $('#nickInput').value.trim().slice(0,14);
+    contact = $('#contactInput').value.trim().slice(0,30);
+    lsSet(LS.nick, nick);
+    lsSet(LS.contact, contact);
     startGame();
+  });
+  $('#contactInput').addEventListener('keydown', function(e){
+    if(e.key==='Enter'){ e.preventDefault(); $('#btnStart').click(); }
   });
   $('#nickInput').addEventListener('keydown', function(e){
     if(e.key==='Enter'){ e.preventDefault(); $('#btnStart').click(); }
@@ -1771,6 +1827,8 @@ function bind(){
     var v=$('#regNick').value.trim().slice(0,14);
     if(!v){ toast('닉네임을 입력해 주세요'); return; }
     nick=v; lsSet(LS.nick, v);
+    contact=$('#regContact').value.trim().slice(0,30);
+    lsSet(LS.contact, contact);
     $('#regBox').hidden=true;
     initRanksUI();
   });
@@ -1781,7 +1839,6 @@ function bind(){
     rankLimit = rankLimit>5 ? 5 : 10;
     fetchRanks().then(function(res){ paintBoard(res.list, res.scope==='global'); });
   });
-
   document.addEventListener('keydown', function(e){
     if(state!=='game' || !running) return;
     var k=e.key;
