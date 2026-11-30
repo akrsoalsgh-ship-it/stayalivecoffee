@@ -142,7 +142,7 @@ svg{display:block}
 .app.fever{box-shadow:inset 0 0 0 2px rgba(230,0,19,.35),0 24px 70px rgba(64,44,24,.18)}
 .hud{
   flex:none;display:flex;align-items:center;gap:8px;
-  padding:9px 11px 9px 13px;border-bottom:1px solid var(--line);
+  padding:7px 11px 7px 12px;border-bottom:1px solid var(--line);
   background:rgba(255,253,248,.92);
 }
 .hud .stat{display:flex;flex-direction:column;gap:1px;min-width:0}
@@ -181,11 +181,11 @@ svg{display:block}
     linear-gradient(#f8f4ec,#f0e8da);
   overflow:hidden;
 }
-.floor .wall{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;padding-top:10px}
-.floor .wall .sign{display:flex;flex-direction:column;align-items:center;gap:1px;opacity:.45}
-.floor .wall .sign b{font-family:var(--serif);font-size:10px;letter-spacing:.03em;color:var(--espresso)}
-.floor .wall .sign span{font-family:var(--latin);font-size:6px;font-weight:600;letter-spacing:.2em;color:var(--muted)}
-.floor .wall .wall-logo{width:min(62px,16vw);height:auto;margin-top:3px;mix-blend-mode:multiply}
+.floor .wall{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;padding-top:8px}
+.floor .wall .sign{display:flex;flex-direction:column;align-items:center;gap:1px;opacity:.42}
+.floor .wall .sign b{font-family:var(--serif);font-size:9.5px;letter-spacing:.03em;color:var(--espresso)}
+.floor .wall .sign span{font-family:var(--latin);font-size:5.5px;font-weight:600;letter-spacing:.2em;color:var(--muted)}
+.floor .wall .wall-logo{width:min(50px,13vw);height:auto;margin-top:2px;mix-blend-mode:multiply}
 .floor::after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:26px;
   background:linear-gradient(rgba(138,92,57,0),rgba(138,92,57,.1));
@@ -241,10 +241,10 @@ svg{display:block}
 /* ---------------- game : station ---------------- */
 .station{
   flex:none;display:flex;align-items:center;gap:12px;
-  padding:8px 14px 6px;border-top:1px solid var(--line);
+  padding:6px 12px 4px;border-top:1px solid var(--line);
   background:linear-gradient(#fdfaf4,#f6f1e7);
 }
-.cup-wrap{flex:none;width:96px;height:112px;display:grid;place-items:center;transition:transform .12s}
+.cup-wrap{flex:none;width:90px;height:104px;display:grid;place-items:center;transition:transform .12s}
 .cup-wrap.bump{transform:scale(1.045)}
 .cup-wrap.shake{animation:shake .34s}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
@@ -293,25 +293,24 @@ svg{display:block}
 .chip.hint{border-style:dashed;color:var(--faint);background:transparent}
 
 /* ---------------- game : controls ---------------- */
-.controls{flex:none;padding:7px 12px calc(9px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line-soft)}
-.ing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.controls{flex:none;padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line-soft)}
+.ing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ing-grid.two{grid-template-columns:repeat(2,1fr)}
-/* 재료가 10개(3열 기준 3+3+3+1)일 때 마지막 버튼이 한 줄을 다 쓰도록 정리 */
-.ing-grid:not(.two) > .ing:last-child:nth-child(3n+1){grid-column:1/-1}
 .ing{
   display:flex;align-items:center;justify-content:center;gap:6px;
-  height:45px;border-radius:11px;border:1px solid var(--line);
-  background:#fff;color:var(--ink);font-size:11.5px;font-weight:600;letter-spacing:-.01em;
+  min-height:54px;padding:6px 4px;border-radius:13px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);font-size:13px;font-weight:600;letter-spacing:-.02em;line-height:1.2;
+  text-align:center;word-break:keep-all;
   transition:transform .08s ease,background .15s,border-color .15s;
-  box-shadow:0 1px 2px rgba(42,26,18,.04);
+  box-shadow:0 1px 2px rgba(42,26,18,.05);
 }
-.ing svg{width:19px;height:19px;flex:none}
+.ing svg{width:21px;height:21px;flex:none}
 .ing:active{transform:scale(.96);background:var(--paper-2)}
 .ing[disabled]{opacity:.4;pointer-events:none}
-.ing-grid.two .ing{height:56px;font-size:13px}
-.actions{display:grid;grid-template-columns:1fr 1.75fr;gap:7px;margin-top:7px}
-.act{height:50px;border-radius:12px;font-size:14px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-.act.clear{background:#fff;border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:600}
+.ing-grid.two .ing{min-height:66px;font-size:14.5px}
+.actions{display:grid;grid-template-columns:1fr 1.55fr;gap:8px;margin-top:8px}
+.act{min-height:58px;border-radius:14px;font-size:15px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.act.clear{background:#fff;border:1px solid var(--line);color:var(--muted);font-size:14px;font-weight:600}
 .act.clear:active{background:var(--paper-2)}
 .act.serve{background:var(--red);color:#fff;box-shadow:0 6px 16px rgba(230,0,19,.2)}
 .act.serve:active{background:var(--red-deep);transform:translateY(1px)}
@@ -438,23 +437,24 @@ svg{display:block}
 
 /* ---------------- small screens ---------------- */
 @media (max-height:720px){
-  .hud{padding:7px 10px 7px 12px}
-  .floor{padding-top:8px}
+  .hud{padding:6px 10px 6px 12px}
+  .floor{padding-top:6px}
   .av{width:50px;height:50px}
   .bubble{min-height:36px;font-size:11px}
-  .station{padding:6px 12px 4px;gap:10px}
-  .cup-wrap{width:84px;height:96px}
-  .ing{height:41px}
-  .controls{padding:6px 10px calc(7px + env(safe-area-inset-bottom))}
-  .act{height:46px}
+  .station{padding:5px 12px 3px;gap:10px}
+  .cup-wrap{width:82px;height:94px}
+  .ing{min-height:52px;font-size:12.5px;gap:5px}
+  .ing svg{width:19px;height:19px}
+  .act{min-height:54px}
+  .controls{padding:7px 10px calc(8px + env(safe-area-inset-bottom))}
   .howto li{padding:7px 11px;font-size:12px}
 }
 @media (max-height:640px){
-  .ing{height:37px;font-size:10.5px;gap:4px}
-  .ing svg{width:16px;height:16px}
-  .cup-wrap{width:72px;height:86px}
+  .ing{min-height:52px;font-size:12px;gap:4px;padding:5px 3px}
+  .ing svg{width:18px;height:18px}
+  .cup-wrap{width:70px;height:84px}
   .rname{font-size:13px}
-  .act{height:42px;font-size:13px}
+  .act{min-height:52px;font-size:13.5px}
 }
 @media (min-width:700px){
   body{padding:24px 0}
@@ -723,20 +723,19 @@ var CFG = { duration:60, maxCustomers:3, feverEvery:5, feverTime:10, maxCup:6 };
    메뉴와 재료
    ============================================================ */
 var MENU = {
-  americano:  { name:'아메리카노',          price:4500, kind:'drink', patience:9,  recipe:{ HOT:['shot','water'],                ICE:['shot','water','ice'] } },
-  deepLatte:  { name:'딥 라떼',             price:5300, kind:'drink', patience:10, recipe:{ HOT:['shot','deepmilk'],            ICE:['shot','deepmilk','ice'] } },
-  heukimja:   { name:'흑임자 라떼',         price:6500, kind:'drink', patience:12, recipe:{ ICE:['ice','milk','blackcream','shot'] } },
-  einspanner: { name:'오크치 아인슈페너',   price:6000, kind:'drink', patience:11, recipe:{ ICE:['coldbrew','ice','whitecream'] } },
-  bangshow:   { name:'뱅쇼',                price:6500, kind:'drink', patience:11, recipe:{ HOT:['bangshow','cinnamon'],          ICE:['bangshow','cinnamon','ice'] } },
-  toast:      { name:'프렌치 토스트',       price:9000, kind:'side',  patience:10, recipe:{ ANY:['toast'] } },
-  cake:       { name:'딸기 생크림케이크',   price:8500, kind:'side',  patience:10, recipe:{ ANY:['cake'] } }
+  americano:  { name:'아메리카노',          price:4500, kind:'drink', patience:13,   recipe:{ HOT:['shot','water'],                ICE:['shot','water','ice'] } },
+  deepLatte:  { name:'딥 라떼',             price:5300, kind:'drink', patience:14.5, recipe:{ HOT:['shot','milk'],                 ICE:['shot','milk','ice'] } },
+  heukimja:   { name:'흑임자 라떼',         price:6500, kind:'drink', patience:17,   recipe:{ ICE:['ice','milk','blackcream','shot'] } },
+  einspanner: { name:'오크치 아인슈페너',   price:6000, kind:'drink', patience:16,   recipe:{ ICE:['coldbrew','ice','whitecream'] } },
+  bangshow:   { name:'뱅쇼',                price:6500, kind:'drink', patience:16,   recipe:{ HOT:['bangshow','cinnamon'],          ICE:['bangshow','cinnamon','ice'] } },
+  toast:      { name:'프렌치 토스트',       price:9000, kind:'side',  patience:14.5, recipe:{ ANY:['toast'] } },
+  cake:       { name:'딸기 생크림케이크',   price:8500, kind:'side',  patience:14.5, recipe:{ ANY:['cake'] } }
 };
 
 var ING = {
   shot:      { label:'샷',        vol:0.18, color:'#4a2418', light:'#7a4029' },
   water:     { label:'물',        vol:0.42, color:'#a7bdc4', light:'#c8dbe0' },
   milk:      { label:'우유',      vol:0.46, color:'#f5e8d3', light:'#fffaf1' },
-  deepmilk:  { label:'딥우유',    vol:0.50, color:'#e8c99b', light:'#f9e3bd' },
   ice:       { label:'얼음',      vol:0.26, color:'#dceff6', light:'#f2fbfe' },
   coldbrew:  { label:'콜드브루',  vol:0.46, color:'#35211a', light:'#5f3d2e' },
   blackcream:{ label:'흑임자 크림', vol:0.20, color:'#3a3739', light:'#5f5b5f' },
@@ -751,7 +750,6 @@ var ICON = {
   shot:'<svg viewBox="0 0 24 24"><path d="M12 3.2c2.7 3.4 4.7 6 4.7 8.4a4.7 4.7 0 0 1-9.4 0c0-2.4 2-5 4.7-8.4Z" fill="#4a2418"/><path d="M9.6 11.4c0 1.4 1 2.5 2.4 2.7" stroke="#8a5a41" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg>',
   water:'<svg viewBox="0 0 24 24"><path d="M12 3.2c2.7 3.4 4.7 6 4.7 8.4a4.7 4.7 0 0 1-9.4 0c0-2.4 2-5 4.7-8.4Z" fill="#a7bdc4"/><path d="M9.6 11.4c0 1.4 1 2.5 2.4 2.7" stroke="#d8e7ea" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>',
   milk:'<svg viewBox="0 0 24 24"><path d="M8.5 3.4h7v2.5l1.9 2.4v11.3a1 1 0 0 1-1 1H7.6a1 1 0 0 1-1-1V8.3L8.5 5.9Z" fill="#fffdf7" stroke="#cbb08b" stroke-width="1.2"/><path d="M6.6 9.6h10.8" stroke="#cbb08b" stroke-width="1.2"/><rect x="9.6" y="12.2" width="4.8" height="3.2" rx="1" fill="#e8dcc8"/></svg>',
-  deepmilk:'<svg viewBox="0 0 24 24"><path d="M8.5 3.4h7v2.5l1.9 2.4v11.3a1 1 0 0 1-1 1H7.6a1 1 0 0 1-1-1V8.3L8.5 5.9Z" fill="#f3dcb4" stroke="#b98b4e" stroke-width="1.2"/><path d="M6.6 9.6h10.8" stroke="#b98b4e" stroke-width="1.2"/><rect x="9.6" y="12.2" width="4.8" height="3.2" rx="1" fill="#a9713a"/><path d="M9.6 15.9c1.6-1.1 3.2-1.1 4.8 0" stroke="#c9a066" stroke-width="1" fill="none" stroke-linecap="round"/></svg>',
   ice:'<svg viewBox="0 0 24 24"><rect x="3.4" y="6" width="9.2" height="9.2" rx="2" fill="#e2f2f8" stroke="#9dc4d1" stroke-width="1.2"/><rect x="10.6" y="9.4" width="9" height="9" rx="2" fill="#f0fafd" stroke="#9dc4d1" stroke-width="1.2"/></svg>',
   coldbrew:'<svg viewBox="0 0 24 24"><path d="M12 3.2c2.7 3.4 4.7 6 4.7 8.4a4.7 4.7 0 0 1-9.4 0c0-2.4 2-5 4.7-8.4Z" fill="#35211a"/><path d="M9.8 10.8c0 1.5 1 2.6 2.3 2.9" stroke="#7a5442" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>',
   blackcream:'<svg viewBox="0 0 24 24"><path d="M12 3.6a8.4 8.4 0 1 0 8.4 8.4A6.2 6.2 0 0 0 14.2 5.8 4.2 4.2 0 0 0 10 10a2.4 2.4 0 0 0 2.4 2.4" fill="none" stroke="#3a3739" stroke-width="2.2" stroke-linecap="round"/></svg>',
@@ -762,12 +760,12 @@ var ICON = {
   cake:'<svg viewBox="0 0 24 24"><path d="M4.4 19.4 12 5.6l7.6 13.8Z" fill="#f8ecd6" stroke="#d8bd97" stroke-width="1.2"/><path d="M6 15.6h12" stroke="#e8b7bf" stroke-width="2"/><circle cx="12" cy="5.4" r="2.1" fill="#e2405a"/></svg>'
 };
 
-var DRINK_ORDER = ['shot','water','ice','milk','deepmilk','coldbrew','blackcream','whitecream','cinnamon','bangshow'];
+var DRINK_ORDER = ['shot','water','ice','milk','coldbrew','blackcream','whitecream','cinnamon','bangshow'];
 var WAVES = [
-  { t:0,  keys:['americano','deepLatte'], gap:[4.4,5.4] },
-  { t:13, keys:['americano','deepLatte','heukimja'], gap:[3.8,4.8] },
-  { t:27, keys:['americano','deepLatte','heukimja','einspanner','toast'], gap:[3.3,4.3] },
-  { t:41, keys:['americano','deepLatte','heukimja','einspanner','bangshow','cake','toast'], gap:[2.9,3.8] }
+  { t:0,  keys:['americano','deepLatte'], gap:[5.6,6.6] },
+  { t:13, keys:['americano','deepLatte','heukimja'], gap:[4.8,6.0] },
+  { t:27, keys:['americano','deepLatte','heukimja','einspanner','toast'], gap:[4.2,5.4] },
+  { t:41, keys:['americano','deepLatte','heukimja','einspanner','bangshow','cake','toast'], gap:[3.6,4.8] }
 ];
 var WEIGHT = { americano:4, deepLatte:4, heukimja:2.6, einspanner:2, bangshow:2, toast:1.5, cake:1.5 };
 
@@ -984,7 +982,7 @@ function spawnCustomer(){
   var key=pickKey(), m=MENU[key];
   var temps=Object.keys(m.recipe).filter(function(t){ return t!=='ANY'; });
   var temp = (m.kind==='side') ? null : (temps.length>1 ? (Math.random()<0.5?'HOT':'ICE') : temps[0]);
-  var pmax = m.patience * (1 - 0.14*(elapsed/CFG.duration));
+  var pmax = m.patience * (1 - 0.10*(elapsed/CFG.duration));
   var o = {
     id: 'o'+(++seq), key:key, temp:temp,
     cup: [], cupTemp: (temps.length>1 ? null : (temps[0]||null)),
