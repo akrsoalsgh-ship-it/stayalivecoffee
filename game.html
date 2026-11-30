@@ -73,14 +73,10 @@ svg{display:block}
 
 /* ---------------- intro ---------------- */
 .intro .scroll{padding:22px 22px calc(26px + env(safe-area-inset-bottom))}
-.brand{display:flex;flex-direction:column;align-items:center;gap:5px;padding-top:6px}
-.brand-en{font-family:var(--serif);font-size:22px;letter-spacing:.01em;color:var(--ink)}
-.brand-ko{font-family:var(--latin);font-size:9px;font-weight:600;letter-spacing:.34em;color:var(--muted)}
-.hero{width:min(240px,64vw);margin:10px auto 2px;height:auto}
-.hero .steam{fill:none;stroke:#b9a993;stroke-width:2.6;stroke-linecap:round;opacity:.75}
-.hero .steam.s1{animation:steam 3.4s ease-in-out infinite}
-.hero .steam.s2{animation:steam 3.4s ease-in-out .7s infinite}
-.hero .steam.s3{animation:steam 3.4s ease-in-out 1.3s infinite}
+.brand{display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:4px}
+.brand-ko{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.brand-en{font-family:var(--latin);font-size:8px;font-weight:600;letter-spacing:.26em;color:var(--muted)}
+.brand-logo{width:min(196px,52vw);height:auto;margin:3px auto 0;mix-blend-mode:multiply}
 @keyframes steam{
   0%{opacity:0;transform:translateY(4px)}
   35%{opacity:.8}
@@ -185,13 +181,11 @@ svg{display:block}
     linear-gradient(#f8f4ec,#f0e8da);
   overflow:hidden;
 }
-.floor .wall{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;padding-top:18px}
-.floor .wall .sign{display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.32}
-.floor .wall .sign b{font-family:var(--serif);font-size:15px;letter-spacing:.04em;color:var(--espresso)}
-.floor .wall .sign span{font-family:var(--latin);font-size:7px;font-weight:600;letter-spacing:.3em;color:var(--muted)}
-.floor .wall .shelf{width:56%;height:1px;margin-top:12px;background:linear-gradient(90deg,rgba(138,92,57,0),rgba(138,92,57,.35),rgba(138,92,57,0))}
-.floor .wall .cup-shapes{display:flex;gap:16px;margin-top:-4px;opacity:.5}
-.floor .wall svg.cups{opacity:.42;margin-top:-1px}
+.floor .wall{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;padding-top:10px}
+.floor .wall .sign{display:flex;flex-direction:column;align-items:center;gap:1px;opacity:.45}
+.floor .wall .sign b{font-family:var(--serif);font-size:10px;letter-spacing:.03em;color:var(--espresso)}
+.floor .wall .sign span{font-family:var(--latin);font-size:6px;font-weight:600;letter-spacing:.2em;color:var(--muted)}
+.floor .wall .wall-logo{width:min(62px,16vw);height:auto;margin-top:3px;mix-blend-mode:multiply}
 .floor::after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:26px;
   background:linear-gradient(rgba(138,92,57,0),rgba(138,92,57,.1));
@@ -302,6 +296,8 @@ svg{display:block}
 .controls{flex:none;padding:7px 12px calc(9px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line-soft)}
 .ing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .ing-grid.two{grid-template-columns:repeat(2,1fr)}
+/* 재료가 10개(3열 기준 3+3+3+1)일 때 마지막 버튼이 한 줄을 다 쓰도록 정리 */
+.ing-grid:not(.two) > .ing:last-child:nth-child(3n+1){grid-column:1/-1}
 .ing{
   display:flex;align-items:center;justify-content:center;gap:6px;
   height:45px;border-radius:11px;border:1px solid var(--line);
@@ -342,7 +338,11 @@ svg{display:block}
 @keyframes toastOut{0%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
 
 /* ---------------- result ---------------- */
-.result .scroll{padding:24px 20px calc(26px + env(safe-area-inset-bottom))}
+.result .scroll{padding:18px 20px calc(26px + env(safe-area-inset-bottom))}
+.res-brand{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line-soft)}
+.res-brand-ko{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.res-brand-en{font-family:var(--latin);font-size:7px;font-weight:600;letter-spacing:.24em;color:var(--faint)}
+.res-brand-logo{width:min(112px,30vw);height:auto;margin-top:2px;mix-blend-mode:multiply}
 .res-eyebrow{display:flex;align-items:center;gap:8px;font-family:var(--latin);font-size:9.5px;font-weight:700;letter-spacing:.24em;color:var(--faint);text-transform:uppercase}
 .res-eyebrow::before{content:"";width:20px;height:1px;background:var(--faint);opacity:.7}
 .grade{display:flex;align-items:center;gap:12px;margin:14px 0 18px}
@@ -472,28 +472,10 @@ svg{display:block}
   <section class="screen intro on" id="intro">
     <div class="scroll">
       <header class="brand">
-        <span class="brand-en">Stay Alive</span>
-        <span class="brand-ko">COFFEE ROASTERS · DEOKSO</span>
+        <span class="brand-ko">스테이 얼라이브</span>
+        <span class="brand-en">STAY ALIVE COFFEE ROASTERS</span>
+        <img class="brand-logo" src="assets/stayalive-sketch-logo.jpg" alt="스테이 얼라이브 매장 스케치 로고" width="720" height="720">
       </header>
-
-      <svg class="hero" viewBox="0 0 240 158" aria-hidden="true">
-        <path class="steam s1" d="M104 40c-7-9 7-13 0-22"/>
-        <path class="steam s2" d="M120 36c-7-9 7-13 0-22"/>
-        <path class="steam s3" d="M136 40c-7-9 7-13 0-22"/>
-        <ellipse cx="120" cy="142" rx="56" ry="7" fill="#2a1a12" opacity=".07"/>
-        <path d="M85 62h70l-8.6 65a10 10 0 0 1-10 9h-32.8a10 10 0 0 1-10-9z" fill="#fffdf8" stroke="#2a1a12" stroke-width="2.4" stroke-linejoin="round"/>
-        <g>
-          <path d="M86.5 82h67l-2.3 19h-62.4z" fill="#e60013"/>
-          <text x="120" y="95.4" text-anchor="middle" font-family="Georgia,serif" font-size="7.4" letter-spacing="1.6" fill="#fff">STAY ALIVE</text>
-        </g>
-        <path d="M80 58h80" stroke="#2a1a12" stroke-width="4" stroke-linecap="round"/>
-        <path d="M81 58h78v5a7 7 0 0 1-7 7H88a7 7 0 0 1-7-7z" fill="#2a1a12"/>
-        <ellipse cx="120" cy="58" rx="39" ry="4.6" fill="#432d20"/>
-        <circle cx="34" cy="118" r="7" fill="#3a2418" transform="rotate(-18 34 118)"/>
-        <path d="M28 118c4-2 8-4 12-5" stroke="#5e3d2a" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-        <circle cx="206" cy="104" r="6" fill="#3a2418" transform="rotate(24 206 104)"/>
-        <path d="M201 104c4 1 7 3 10 5" stroke="#5e3d2a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-      </svg>
 
       <h1 class="title">바리스타 <em>러시</em></h1>
       <p class="lede">덕소 매장의 60초.<br>주문이 한꺼번에 몰려옵니다.<br>레시피대로 만들고, 손님을 웃게 하세요.</p>
@@ -556,15 +538,11 @@ svg{display:block}
 
     <main class="floor" id="floor">
       <div class="wall" aria-hidden="true">
-        <div class="sign"><b>Stay Alive</b><span>COFFEE ROASTERS · DEOKSO</span></div>
-        <div class="shelf"></div>
-        <svg class="cups" viewBox="0 0 120 26" width="118" height="26">
-          <g fill="none" stroke="#8a5c39" stroke-width="1.7" stroke-linejoin="round">
-            <path d="M12 6h17l-2.4 14H14.4z"/><path d="M29 9h4.4a3.1 3.1 0 0 1 0 6.2H28"/>
-            <path d="M52 3h15l-2.2 17H54.2z"/><path d="M67 7h4.2a3 3 0 0 1 0 6H66"/>
-            <path d="M90 8h17l-2.4 12H92.4z"/><path d="M107 10h4a2.8 2.8 0 0 1 0 5.6H106"/>
-          </g>
-        </svg>
+        <div class="sign">
+          <b>스테이 얼라이브</b>
+          <span>STAY ALIVE COFFEE ROASTERS</span>
+          <img class="wall-logo" src="assets/stayalive-sketch-logo.jpg" alt="" width="720" height="720">
+        </div>
       </div>
       <div class="customers" id="customers"></div>
     </main>
@@ -654,6 +632,11 @@ svg{display:block}
   <!-- ============ 결과 ============ -->
   <section class="screen result" id="result">
     <div class="scroll">
+      <div class="res-brand">
+        <span class="res-brand-ko">스테이 얼라이브</span>
+        <span class="res-brand-en">STAY ALIVE COFFEE ROASTERS</span>
+        <img class="res-brand-logo" src="assets/stayalive-sketch-logo.jpg" alt="스테이 얼라이브 매장 스케치 로고" width="720" height="720">
+      </div>
       <p class="res-eyebrow">영업 마감</p>
 
       <div class="grade">
@@ -741,8 +724,8 @@ var CFG = { duration:60, maxCustomers:3, feverEvery:5, feverTime:10, maxCup:6 };
    ============================================================ */
 var MENU = {
   americano:  { name:'아메리카노',          price:4500, kind:'drink', patience:9,  recipe:{ HOT:['shot','water'],                ICE:['shot','water','ice'] } },
-  deepLatte:  { name:'딥 라떼',             price:5300, kind:'drink', patience:10, recipe:{ HOT:['shot','milk'],                 ICE:['shot','milk','ice'] } },
-  heukimja:   { name:'흑임자 라떼',         price:6500, kind:'drink', patience:12, recipe:{ ICE:['shot','ice','milk','blackcream'] } },
+  deepLatte:  { name:'딥 라떼',             price:5300, kind:'drink', patience:10, recipe:{ HOT:['shot','deepmilk'],            ICE:['shot','deepmilk','ice'] } },
+  heukimja:   { name:'흑임자 라떼',         price:6500, kind:'drink', patience:12, recipe:{ ICE:['ice','milk','blackcream','shot'] } },
   einspanner: { name:'오크치 아인슈페너',   price:6000, kind:'drink', patience:11, recipe:{ ICE:['coldbrew','ice','whitecream'] } },
   bangshow:   { name:'뱅쇼',                price:6500, kind:'drink', patience:11, recipe:{ HOT:['bangshow','cinnamon'],          ICE:['bangshow','cinnamon','ice'] } },
   toast:      { name:'프렌치 토스트',       price:9000, kind:'side',  patience:10, recipe:{ ANY:['toast'] } },
@@ -753,9 +736,10 @@ var ING = {
   shot:      { label:'샷',        vol:0.18, color:'#4a2418', light:'#7a4029' },
   water:     { label:'물',        vol:0.42, color:'#a7bdc4', light:'#c8dbe0' },
   milk:      { label:'우유',      vol:0.46, color:'#f5e8d3', light:'#fffaf1' },
+  deepmilk:  { label:'딥우유',    vol:0.50, color:'#e8c99b', light:'#f9e3bd' },
   ice:       { label:'얼음',      vol:0.26, color:'#dceff6', light:'#f2fbfe' },
   coldbrew:  { label:'콜드브루',  vol:0.46, color:'#35211a', light:'#5f3d2e' },
-  blackcream:{ label:'흑임자',    vol:0.20, color:'#3a3739', light:'#5f5b5f' },
+  blackcream:{ label:'흑임자 크림', vol:0.20, color:'#3a3739', light:'#5f5b5f' },
   whitecream:{ label:'생크림',    vol:0.22, color:'#fffaf0', light:'#ffffff' },
   cinnamon:  { label:'시나몬',    vol:0.22, color:'#c2703a', light:'#e0975f' },
   bangshow:  { label:'뱅쇼',      vol:0.46, color:'#7d1f33', light:'#a3374d' },
@@ -767,6 +751,7 @@ var ICON = {
   shot:'<svg viewBox="0 0 24 24"><path d="M12 3.2c2.7 3.4 4.7 6 4.7 8.4a4.7 4.7 0 0 1-9.4 0c0-2.4 2-5 4.7-8.4Z" fill="#4a2418"/><path d="M9.6 11.4c0 1.4 1 2.5 2.4 2.7" stroke="#8a5a41" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg>',
   water:'<svg viewBox="0 0 24 24"><path d="M12 3.2c2.7 3.4 4.7 6 4.7 8.4a4.7 4.7 0 0 1-9.4 0c0-2.4 2-5 4.7-8.4Z" fill="#a7bdc4"/><path d="M9.6 11.4c0 1.4 1 2.5 2.4 2.7" stroke="#d8e7ea" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>',
   milk:'<svg viewBox="0 0 24 24"><path d="M8.5 3.4h7v2.5l1.9 2.4v11.3a1 1 0 0 1-1 1H7.6a1 1 0 0 1-1-1V8.3L8.5 5.9Z" fill="#fffdf7" stroke="#cbb08b" stroke-width="1.2"/><path d="M6.6 9.6h10.8" stroke="#cbb08b" stroke-width="1.2"/><rect x="9.6" y="12.2" width="4.8" height="3.2" rx="1" fill="#e8dcc8"/></svg>',
+  deepmilk:'<svg viewBox="0 0 24 24"><path d="M8.5 3.4h7v2.5l1.9 2.4v11.3a1 1 0 0 1-1 1H7.6a1 1 0 0 1-1-1V8.3L8.5 5.9Z" fill="#f3dcb4" stroke="#b98b4e" stroke-width="1.2"/><path d="M6.6 9.6h10.8" stroke="#b98b4e" stroke-width="1.2"/><rect x="9.6" y="12.2" width="4.8" height="3.2" rx="1" fill="#a9713a"/><path d="M9.6 15.9c1.6-1.1 3.2-1.1 4.8 0" stroke="#c9a066" stroke-width="1" fill="none" stroke-linecap="round"/></svg>',
   ice:'<svg viewBox="0 0 24 24"><rect x="3.4" y="6" width="9.2" height="9.2" rx="2" fill="#e2f2f8" stroke="#9dc4d1" stroke-width="1.2"/><rect x="10.6" y="9.4" width="9" height="9" rx="2" fill="#f0fafd" stroke="#9dc4d1" stroke-width="1.2"/></svg>',
   coldbrew:'<svg viewBox="0 0 24 24"><path d="M12 3.2c2.7 3.4 4.7 6 4.7 8.4a4.7 4.7 0 0 1-9.4 0c0-2.4 2-5 4.7-8.4Z" fill="#35211a"/><path d="M9.8 10.8c0 1.5 1 2.6 2.3 2.9" stroke="#7a5442" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>',
   blackcream:'<svg viewBox="0 0 24 24"><path d="M12 3.6a8.4 8.4 0 1 0 8.4 8.4A6.2 6.2 0 0 0 14.2 5.8 4.2 4.2 0 0 0 10 10a2.4 2.4 0 0 0 2.4 2.4" fill="none" stroke="#3a3739" stroke-width="2.2" stroke-linecap="round"/></svg>',
@@ -777,7 +762,7 @@ var ICON = {
   cake:'<svg viewBox="0 0 24 24"><path d="M4.4 19.4 12 5.6l7.6 13.8Z" fill="#f8ecd6" stroke="#d8bd97" stroke-width="1.2"/><path d="M6 15.6h12" stroke="#e8b7bf" stroke-width="2"/><circle cx="12" cy="5.4" r="2.1" fill="#e2405a"/></svg>'
 };
 
-var DRINK_ORDER = ['shot','water','milk','ice','coldbrew','blackcream','whitecream','cinnamon','bangshow'];
+var DRINK_ORDER = ['shot','water','ice','milk','deepmilk','coldbrew','blackcream','whitecream','cinnamon','bangshow'];
 var WAVES = [
   { t:0,  keys:['americano','deepLatte'], gap:[4.4,5.4] },
   { t:13, keys:['americano','deepLatte','heukimja'], gap:[3.8,4.8] },
@@ -1162,6 +1147,12 @@ function recipeFor(o){
 function countList(arr){
   var m={}; for(var i=0;i<arr.length;i++) m[arr[i]]=(m[arr[i]]||0)+1; return m;
 }
+function eul(word){
+  var s = String(word||'');
+  var c = s.charCodeAt(s.length-1);
+  if(c>=0xAC00 && c<=0xD7A3) return s + (((c-0xAC00)%28) ? '이' : '가');
+  return s + '이(가)';
+}
 function renderStation(){
   var o=getSelected();
   if(!o){
@@ -1205,7 +1196,7 @@ function renderStation(){
     }
     el.chips.innerHTML=html;
   }
-  el.rHint.textContent = (m.kind==='side') ? '접시에 담아 서빙하세요' : '재료를 담고 서빙 (순서는 상관없어요)';
+  el.rHint.textContent = (m.kind==='side') ? '접시에 담아 서빙하세요' : '재료를 담고 서빙 (순서대로 담으면 보너스)';
   renderCup();
 }
 function renderCup(){
@@ -1395,9 +1386,16 @@ function serve(){
     return;
   }
   if(missing.length){
-    toast(ING[missing[0]].label + '이(가) 빠졌어요');
+    toast(eul(ING[missing[0]].label) + ' 빠졌어요');
     SFX.error(); shakeCup();
     return;
+  }
+
+  // 레시피와 같은 순서로 담았는지 (구성만 맞으면 서빙은 언제나 가능)
+  var orderPerfect = false;
+  if(m.kind==='drink' && o.cup.length===rec.length){
+    orderPerfect = true;
+    for(var q=0;q<rec.length;q++){ if(o.cup[q]!==rec[q]){ orderPerfect=false; break; } }
   }
 
   // 성공
@@ -1406,7 +1404,7 @@ function serve(){
   combo++;
   if(combo>bestCombo) bestCombo=combo;
   var tip = Math.min(combo-1, 6)*100;
-  var gain = m.price + tip + (fast?700:0);
+  var gain = m.price + tip + (fast?700:0) + (orderPerfect?300:0);
   if(inFever) gain = gain*2;
 
   money += gain;
@@ -1420,6 +1418,7 @@ function serve(){
   el.scoreEl.textContent = fmt(score)+'점';
   renderCombo(true);
   floatText(o, '+'+won(gain) + (inFever?' ×2':''), inFever);
+  if(orderPerfect) toast('레시피 순서 퍼펙트! +300원');
   SFX.serve(); SFX.coin();
   if(navigator.vibrate) { try{ navigator.vibrate(12); }catch(e){} }
   if(fast) showPerfect(o, combo, inFever);
