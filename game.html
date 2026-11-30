@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>스테이 얼라이브 바리스타 챌린지 | 덕소 로스터리 카페</title>
-<meta name="description" content="60초 안에 덕소 스테이 얼라이브의 메뉴를 만들어 서빙하는 미니게임. 흑임자 라떼·뱅쇼·프렌치 토스트를 직접 만들어 보고 랭킹에 도전하세요.">
-<meta name="keywords" content="스테이 얼라이브, 덕소 카페, 바리스타 게임, 미니게임, 남양주 카페, 흑임자 라떼, 뱅쇼">
+<meta name="description" content="60초 안에 덕소 스테이 얼라이브의 메뉴를 만들어 서빙하는 미니게임. 흑임자 라떼·딸기 라떼·프렌치 토스트를 직접 만들어 보고 랭킹에 도전하세요.">
+<meta name="keywords" content="스테이 얼라이브, 덕소 카페, 바리스타 게임, 미니게임, 남양주 카페, 흑임자 라떼, 딸기 라떼">
 <meta name="theme-color" content="#f6f2ea">
 <link rel="canonical" href="https://akrsoalsgh-ship-it.github.io/stayalivecoffee/game.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="스테이 얼라이브">
 <meta property="og:title" content="스테이 얼라이브 바리스타 챌린지 | 덕소 로스터리 카페">
-<meta property="og:description" content="덕소 스테이 얼라이브의 흑임자 라떼·프렌치 토스트를 직접 만들어 보세요!">
+<meta property="og:description" content="덕소 스테이 얼라이브의 흑임자 라떼·딸기 라떼를 직접 만들어 보세요!">
 <meta property="og:url" content="https://akrsoalsgh-ship-it.github.io/stayalivecoffee/game.html">
 <meta property="og:image" content="https://akrsoalsgh-ship-it.github.io/stayalivecoffee/assets/hero-store.jpg">
 <meta property="og:image:alt" content="덕소 스테이 얼라이브 매장 외관">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="스테이 얼라이브 바리스타 챌린지">
-<meta name="twitter:description" content="덕소 스테이 얼라이브의 흑임자 라떼·프렌치 토스트를 직접 만들어 보세요!">
+<meta name="twitter:description" content="덕소 스테이 얼라이브의 흑임자 라떼·딸기 라떼를 직접 만들어 보세요!">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312100f'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='24' fill='%23f6f2ea' text-anchor='middle'%3ESA%3C/text%3E%3C/svg%3E">
 <style>
 /* ============================================================
@@ -294,12 +294,12 @@ svg{display:block}
 
 /* ---------------- game : controls ---------------- */
 .controls{flex:none;padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line-soft)}
-.ing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ing-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .ing-grid.two{grid-template-columns:repeat(2,1fr)}
 .ing{
   display:flex;align-items:center;justify-content:center;gap:6px;
-  min-height:54px;padding:6px 4px;border-radius:13px;border:1px solid var(--line);
-  background:#fff;color:var(--ink);font-size:13px;font-weight:600;letter-spacing:-.02em;line-height:1.2;
+  min-height:56px;padding:6px 6px;border-radius:13px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);font-size:13.5px;font-weight:600;letter-spacing:-.02em;line-height:1.2;
   text-align:center;word-break:keep-all;
   transition:transform .08s ease,background .15s,border-color .15s;
   box-shadow:0 1px 2px rgba(42,26,18,.05);
@@ -682,7 +682,7 @@ svg{display:block}
         <p class="gift-note">1등 선물 · 매장에서 드리는 작은 선물.<br>연락처 뒷4자리나 인스타 ID로 안내드립니다.</p>
       </div>
 
-      <p class="menu-line" id="menuLine">오늘 만든 흑임자 라떼·뱅쇼,<br>덕소 매장에서 실제로 만나보세요.</p>
+      <p class="menu-line" id="menuLine">오늘 만든 흑임자 라떼·딸기 라떼,<br>덕소 매장에서 실제로 만나보세요.</p>
 
       <div class="res-actions">
         <button class="btn share" id="btnShare" type="button">기록 공유하기</button>
@@ -727,7 +727,7 @@ var MENU = {
   deepLatte:  { name:'딥 라떼',             price:5300, kind:'drink', patience:14.5, recipe:{ HOT:['shot','milk'],                 ICE:['shot','milk','ice'] } },
   heukimja:   { name:'흑임자 라떼',         price:6500, kind:'drink', patience:17,   recipe:{ ICE:['ice','milk','blackcream','shot'] } },
   einspanner: { name:'오크치 아인슈페너',   price:6000, kind:'drink', patience:16,   recipe:{ ICE:['coldbrew','ice','whitecream'] } },
-  bangshow:   { name:'뱅쇼',                price:6500, kind:'drink', patience:16,   recipe:{ HOT:['bangshow','cinnamon'],          ICE:['bangshow','cinnamon','ice'] } },
+  strawberryLatte:{ name:'딸기 라떼',         price:6000, kind:'drink', patience:16,   recipe:{ ICE:['strawberry','ice','milk','whitecream'] } },
   toast:      { name:'프렌치 토스트',       price:9000, kind:'side',  patience:14.5, recipe:{ ANY:['toast'] } },
   cake:       { name:'딸기 생크림케이크',   price:8500, kind:'side',  patience:14.5, recipe:{ ANY:['cake'] } }
 };
@@ -740,8 +740,7 @@ var ING = {
   coldbrew:  { label:'콜드브루',  vol:0.46, color:'#35211a', light:'#5f3d2e' },
   blackcream:{ label:'흑임자 크림', vol:0.20, color:'#3a3739', light:'#5f5b5f' },
   whitecream:{ label:'생크림',    vol:0.22, color:'#fffaf0', light:'#ffffff' },
-  cinnamon:  { label:'시나몬',    vol:0.22, color:'#c2703a', light:'#e0975f' },
-  bangshow:  { label:'뱅쇼',      vol:0.46, color:'#7d1f33', light:'#a3374d' },
+  strawberry:{ label:'딸기청',    vol:0.24, color:'#cf3b52', light:'#ec8598' },
   toast:     { label:'프렌치 토스트', dessert:true },
   cake:      { label:'딸기 케이크',   dessert:true }
 };
@@ -754,20 +753,19 @@ var ICON = {
   coldbrew:'<svg viewBox="0 0 24 24"><path d="M12 3.2c2.7 3.4 4.7 6 4.7 8.4a4.7 4.7 0 0 1-9.4 0c0-2.4 2-5 4.7-8.4Z" fill="#35211a"/><path d="M9.8 10.8c0 1.5 1 2.6 2.3 2.9" stroke="#7a5442" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>',
   blackcream:'<svg viewBox="0 0 24 24"><path d="M12 3.6a8.4 8.4 0 1 0 8.4 8.4A6.2 6.2 0 0 0 14.2 5.8 4.2 4.2 0 0 0 10 10a2.4 2.4 0 0 0 2.4 2.4" fill="none" stroke="#3a3739" stroke-width="2.2" stroke-linecap="round"/></svg>',
   whitecream:'<svg viewBox="0 0 24 24"><path d="M12 3.6a8.4 8.4 0 1 0 8.4 8.4A6.2 6.2 0 0 0 14.2 5.8 4.2 4.2 0 0 0 10 10a2.4 2.4 0 0 0 2.4 2.4" fill="none" stroke="#dcc9a8" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="8.4" fill="none" stroke="#f0e4cd" stroke-width="1"/></svg>',
-  cinnamon:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="#e88b3a" stroke="#c2703a" stroke-width="1.1"/><circle cx="12" cy="12" r="6.2" fill="#f7b06a"/><path d="M12 5.8v12.4M5.8 12h12.4M7.6 7.6l8.8 8.8M16.4 7.6l-8.8 8.8" stroke="#e88b3a" stroke-width="1.1"/></svg>',
-  bangshow:'<svg viewBox="0 0 24 24"><path d="M7 3.6h10l-1.2 6.2a3.9 3.9 0 0 1-7.6 0Z" fill="#7d1f33"/><path d="M12 13.6v5.2M8.6 20h6.8" stroke="#8a6a55" stroke-width="1.6" stroke-linecap="round"/><path d="M6.6 3.6h10.8" stroke="#b48b70" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  strawberry:'<svg viewBox="0 0 24 24"><path d="M9.2 4.6h5.6l1.1 2.1v12.1a1 1 0 0 1-1 1H9.1a1 1 0 0 1-1-1V6.7Z" fill="#f8d7dd" stroke="#c78f9a" stroke-width="1.1"/><path d="M8.3 10.6h7.4v8.2a1 1 0 0 1-1 1H9.3a1 1 0 0 1-1-1Z" fill="#cf3b52"/><path d="M10.9 3.4c.5-1.3 2.1-1.3 2.6 0" stroke="#5d7a4c" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M11 13.4v3.2M13.4 13.4v3.2" stroke="#ec8598" stroke-width=".9" stroke-linecap="round" opacity=".8"/></svg>',
   toast:'<svg viewBox="0 0 24 24"><path d="M5 9.4A3.4 3.4 0 0 1 8.4 6h7.2A3.4 3.4 0 0 1 19 9.4c0 .8-.4 1.3-.4 2.2V19a1 1 0 0 1-1 1H6.4a1 1 0 0 1-1-1v-7.4c0-.9-.4-1.4-.4-2.2Z" fill="#e2ae6d" stroke="#b98546" stroke-width="1.2"/><path d="M8.4 9.6h7.2v7.6H8.4z" fill="#f8dfae"/><rect x="9.8" y="11.4" width="4.4" height="2.6" rx="1" fill="#f5c96b"/></svg>',
   cake:'<svg viewBox="0 0 24 24"><path d="M4.4 19.4 12 5.6l7.6 13.8Z" fill="#f8ecd6" stroke="#d8bd97" stroke-width="1.2"/><path d="M6 15.6h12" stroke="#e8b7bf" stroke-width="2"/><circle cx="12" cy="5.4" r="2.1" fill="#e2405a"/></svg>'
 };
 
-var DRINK_ORDER = ['shot','water','ice','milk','coldbrew','blackcream','whitecream','cinnamon','bangshow'];
+var DRINK_ORDER = ['shot','ice','milk','water','coldbrew','strawberry','blackcream','whitecream'];
 var WAVES = [
   { t:0,  keys:['americano','deepLatte'], gap:[5.6,6.6] },
   { t:13, keys:['americano','deepLatte','heukimja'], gap:[4.8,6.0] },
   { t:27, keys:['americano','deepLatte','heukimja','einspanner','toast'], gap:[4.2,5.4] },
-  { t:41, keys:['americano','deepLatte','heukimja','einspanner','bangshow','cake','toast'], gap:[3.6,4.8] }
+  { t:41, keys:['americano','deepLatte','heukimja','einspanner','strawberryLatte','cake','toast'], gap:[3.6,4.8] }
 ];
-var WEIGHT = { americano:4, deepLatte:4, heukimja:2.6, einspanner:2, bangshow:2, toast:1.5, cake:1.5 };
+var WEIGHT = { americano:4, deepLatte:4, heukimja:2.6, einspanner:2, strawberryLatte:2, toast:1.5, cake:1.5 };
 
 /* ============================================================
    DOM
@@ -845,7 +843,7 @@ var SFX = {
     if(k==='ice'){ beep(2100,.05,'square',.14); beep(1500,.06,'square',.1,.04); }
     else if(k==='shot'){ noiseBurst(.14,.16,850); beep(180,.12,'sine',.16); }
     else if(k==='milk'||k==='whitecream'){ noiseBurst(.16,.11,560); }
-    else if(k==='water'||k==='coldbrew'||k==='bangshow'){ noiseBurst(.2,.12,480); beep(320,.1,'sine',.09); }
+    else if(k==='water'||k==='coldbrew'||k==='strawberry'){ noiseBurst(.2,.12,480); beep(320,.1,'sine',.09); }
     else if(k==='toast'||k==='cake'){ beep(520,.08,'triangle',.16); }
     else { beep(700,.07,'triangle',.12); }
   },
@@ -1290,7 +1288,7 @@ function pourFX(k){
       '<animate attributeName="opacity" from="0.85" to="0" dur="0.36s" fill="freeze"/>'+
     '</circle>';
   }
-  if(k==='shot'||k==='bangshow'){
+  if(k==='shot'||k==='strawberry'){
     html += '<circle cx="60" cy="36" r="5" fill="#fff" opacity="0" filter="blur(2px)">'+
       '<animate attributeName="opacity" from="0.35" to="0" dur="0.7s" fill="freeze"/>'+
       '<animate attributeName="r" from="4" to="14" dur="0.7s" fill="freeze"/>'+
@@ -1494,7 +1492,7 @@ function renderResult(){
   } else if(topKey){
     $('#menuLine').innerHTML = '오늘 만든 <b>'+MENU[topKey].name+'</b>,<br>덕소 매장에서 실제로 만나보세요.';
   } else {
-    $('#menuLine').innerHTML = '오늘 만든 흑임자 라떼·뱅쇼,<br>덕소 매장에서 실제로 만나보세요.';
+    $('#menuLine').innerHTML = '오늘 만든 흑임자 라떼·딸기 라떼,<br>덕소 매장에서 실제로 만나보세요.';
   }
 
   // 랭킹
