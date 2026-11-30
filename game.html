@@ -678,6 +678,7 @@ svg{display:block}
           <span id="rankScope">이 기기 기록</span>
         </div>
         <p class="myrank" id="myRank"><span>현재 나의 순위</span><b>—</b></p>
+        <p class="rank-note" id="rankBestNote" hidden></p>
         <ol class="board" id="board"></ol>
         <button class="linkbtn" id="btnMoreRanks" type="button">TOP 10까지 보기</button>
         <div class="reg" id="regBox" hidden>
@@ -1605,6 +1606,13 @@ function paintRanks(list, scope){
     $('#myRank').innerHTML = '<span>현재 나의 순위</span><b>—</b>';
   } else {
     $('#myRank').innerHTML = '<span>닉네임을 넣으면 순위가 기록돼요</span><b>—</b>';
+  }
+  var bestNote = $('#rankBestNote');
+  if(myRank && list[myRank-1] && list[myRank-1].score > score){ 
+    bestNote.hidden=false;
+    bestNote.textContent='이번 판보다 최고 기록('+fmt(list[myRank-1].score)+'점)이 높아, 최고 기록으로 순위를 표시해요.';
+  } else {
+    bestNote.hidden=true;
   }
   paintBoard(list, isGlobal);
 }
