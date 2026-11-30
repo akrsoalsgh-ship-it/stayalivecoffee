@@ -176,13 +176,20 @@ svg{display:block}
 .fever i{position:absolute;left:0;bottom:0;height:2px;background:rgba(255,255,255,.85);width:100%;transition:width .1s linear}
 .floor{
   position:relative;flex:1 1 auto;min-height:0;
-  display:flex;align-items:flex-start;justify-content:center;
-  padding:12px 8px 0;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:12px 8px 8px;
   background:
     radial-gradient(120% 70% at 50% 110%,#e7dcc9 0,rgba(231,220,201,0) 60%),
     linear-gradient(#f8f4ec,#f0e8da);
   overflow:hidden;
 }
+.floor .wall{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;padding-top:18px}
+.floor .wall .sign{display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.32}
+.floor .wall .sign b{font-family:var(--serif);font-size:15px;letter-spacing:.04em;color:var(--espresso)}
+.floor .wall .sign span{font-family:var(--latin);font-size:7px;font-weight:600;letter-spacing:.3em;color:var(--muted)}
+.floor .wall .shelf{width:56%;height:1px;margin-top:12px;background:linear-gradient(90deg,rgba(138,92,57,0),rgba(138,92,57,.35),rgba(138,92,57,0))}
+.floor .wall .cup-shapes{display:flex;gap:16px;margin-top:-4px;opacity:.5}
+.floor .wall svg.cups{opacity:.42;margin-top:-1px}
 .floor::after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:26px;
   background:linear-gradient(rgba(138,92,57,0),rgba(138,92,57,.1));
@@ -196,15 +203,11 @@ svg{display:block}
   flex:1 1 0;max-width:152px;min-width:0;position:relative;
   display:flex;flex-direction:column;align-items:center;gap:5px;
   padding:6px 5px 7px;border-radius:15px;border:1px solid transparent;
-  transition:background .2s,box-shadow .2s,border-color .2s;
+  transition:background .2s,box-shadow .2s,border-color .2s,opacity .2s,transform .2s;
   animation:custIn .34s cubic-bezier(.2,.9,.3,1.15);
+  opacity:.62;
 }
-.cust.sel{background:rgba(255,255,255,.9);border-color:rgba(18,16,15,.1);box-shadow:0 8px 20px rgba(42,26,18,.09)}
-.cust.sel::before{
-  content:"만드는 중";position:absolute;top:-1px;left:50%;transform:translate(-50%,-60%);
-  background:var(--espresso);color:#fff;font-size:8.5px;font-weight:700;letter-spacing:.06em;
-  padding:2px 6px;border-radius:5px;white-space:nowrap;
-}
+.cust.sel{opacity:1;background:rgba(255,255,255,.92);border-color:rgba(18,16,15,.1);box-shadow:0 10px 24px rgba(42,26,18,.12);transform:translateY(-2px)}
 .cust.out{animation:custOut .3s ease forwards}
 .cust.gone{pointer-events:none}
 .cust.good .bubble{border-color:rgba(93,122,76,.55);background:#f4f8ef}
@@ -452,7 +455,7 @@ svg{display:block}
 }
 @media (min-width:700px){
   body{padding:24px 0}
-  .app{height:calc(100dvh - 48px);border-radius:22px}
+  .app{height:min(880px, calc(100dvh - 48px));border-radius:22px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -544,6 +547,17 @@ svg{display:block}
     </div>
 
     <main class="floor" id="floor">
+      <div class="wall" aria-hidden="true">
+        <div class="sign"><b>Stay Alive</b><span>COFFEE ROASTERS · DEOKSO</span></div>
+        <div class="shelf"></div>
+        <svg class="cups" viewBox="0 0 120 26" width="118" height="26">
+          <g fill="none" stroke="#8a5c39" stroke-width="1.7" stroke-linejoin="round">
+            <path d="M12 6h17l-2.4 14H14.4z"/><path d="M29 9h4.4a3.1 3.1 0 0 1 0 6.2H28"/>
+            <path d="M52 3h15l-2.2 17H54.2z"/><path d="M67 7h4.2a3 3 0 0 1 0 6H66"/>
+            <path d="M90 8h17l-2.4 12H92.4z"/><path d="M107 10h4a2.8 2.8 0 0 1 0 5.6H106"/>
+          </g>
+        </svg>
+      </div>
       <div class="customers" id="customers"></div>
     </main>
 
@@ -1541,7 +1555,7 @@ function initRanksUI(){
   var savedNick = lsGet(LS.nick,'');
   if(savedNick && !nick) nick = savedNick;
 
-  if(nick){
+  if(nick && score>0){
     $('#regBox').hidden = true;
     var entry = {
       id: 'r'+Date.now()+Math.random().toString(36).slice(2,7),
@@ -1583,7 +1597,9 @@ function paintRanks(list, scope){
     ? '실시간 전체 랭킹입니다. 1등에게는 매장에서 드리는 작은 선물이 있어요.'
     : '현재 이 기기 기록 기준 · 전체 랭킹 연동 준비됨';
 
-  if(myRank){
+  if(score<=0 && nick){
+    $('#myRank').innerHTML = '<span>이번 판은 0점이라 순위에 오르지 않았어요</span><b>—</b>';
+  } else if(myRank){
     $('#myRank').innerHTML = '<span>현재 나의 순위</span><b>'+myRank+'<small>위</small></b>';
   } else if(nick && list.length){
     $('#myRank').innerHTML = '<span>현재 나의 순위</span><b>—</b>';
