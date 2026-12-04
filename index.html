@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>stayalive | 스테이 얼라이브 — 덕소 카페 · 남양주 로스터리</title>
 <meta name="description" content="덕소역에서 도보 6분, 남양주 덕소 카페 스테이 얼라이브. 매일 볶은 원두로 내리는 커피와 흑임자 라떼, 프렌치 토스트가 있는 로스터리 카페입니다. 경기도 남양주시 와부읍 덕소로 66-46.">
-<meta name="keywords" content="덕소 카페, 덕소역 카페, 남양주 덕소 카페, 스테이 얼라이브, stayalive, 로스터리 카페, 흑임자 라떼, 프렌치 토스트, 덕소 원두">
+<meta name="keywords" content="덕소 카페, 덕소역 카페, 남양주 덕소 카페, 스테이 얼라이브, stayalive, 로스터리 카페, 흑임자 라떼, 프렌치 토스트, 덕소 원두, 원두 납품, 카페 원두 납품">
 <meta name="theme-color" content="#f6f2ea">
 <meta name="google-site-verification" content="ssi4MdYR63fd6GAQmcBgvlBbMMsC0UOpFNm37C6E0F0">
 <meta property="og:type" content="website">
@@ -209,6 +209,48 @@ body.nav-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45d
   .store-note{font-size:.64rem}
 }
 
+/* ---------- lineup ---------- */
+.lineup-list{border-top:1px solid var(--line)}
+.lineup-row{display:grid;grid-template-columns:52px minmax(0,1.05fr) minmax(0,1fr) minmax(0,1.5fr);gap:clamp(14px,2.4vw,38px);align-items:start;padding:clamp(22px,2.8vw,34px) 0;border-bottom:1px solid var(--line)}
+.lineup-num{font-family:var(--latin);font-size:.72rem;font-weight:600;letter-spacing:.16em;color:var(--faint);padding-top:2px}
+.lineup-name h3{font-family:var(--latin);font-size:1.02rem;font-weight:600;letter-spacing:.05em;line-height:1.3;color:var(--ink);margin-top:6px}
+.lineup-name .ko{font-size:.82rem;color:var(--muted);margin-top:3px}
+.lineup-blend .k{display:block;font-family:var(--latin);font-size:.6rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.lineup-blend p{margin-top:6px;font-size:.82rem;line-height:1.75;color:var(--body)}
+.lineup-note{font-size:.9rem;line-height:1.9;color:var(--body)}
+.lineup-foot{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 30px;font-size:.74rem;line-height:1.85;color:var(--muted)}
+.lineup-foot p{max-width:70ch}
+.lineup-foot a{border-bottom:1px solid var(--line);color:var(--ink);font-size:.78rem;white-space:nowrap}
+.lineup-foot a:hover{border-color:var(--ink)}
+@media (max-width:980px){
+  .lineup-row{grid-template-columns:38px minmax(0,1fr);gap:8px 16px;padding:22px 0}
+  .lineup-blend,.lineup-note{grid-column:2}
+  .lineup-note{font-size:.86rem}
+}
+
+/* ---------- wholesale ---------- */
+.wholesale{background:var(--paper-deep)}
+.whole-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.whole-block{background:var(--white);padding:clamp(26px,3.4vw,42px);display:flex;flex-direction:column}
+.whole-block .k{font-family:var(--latin);font-size:.62rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+.whole-block h3{font-size:clamp(1.12rem,1.7vw,1.36rem);letter-spacing:-.02em;color:var(--ink);margin-top:12px}
+.whole-block p{margin-top:12px;font-size:.9rem;line-height:1.95;color:var(--body)}
+.whole-block p + p{margin-top:10px}
+.whole-contact{margin-top:14px;background:var(--ink);color:#efe8db;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 34px;padding:clamp(24px,3vw,34px) clamp(24px,3.4vw,42px)}
+.whole-contact .k{font-family:var(--latin);font-size:.6rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#a89e90}
+.whole-contact .lead{margin-top:6px;font-size:1.06rem;line-height:1.5;color:#fff8ef}
+.whole-contact .note{margin-top:8px;max-width:46ch;font-size:.76rem;line-height:1.8;color:#b9b0a3}
+.whole-btns{display:flex;flex-wrap:wrap;gap:10px}
+.whole-btn{display:inline-flex;align-items:center;gap:9px;background:var(--red);color:#fff;font-size:.82rem;font-weight:500;padding:11px 17px}
+.whole-btn span{transition:transform .2s ease}
+.whole-btn:hover span{transform:translateX(3px)}
+.whole-btn.ghost{background:transparent;border:1px solid rgba(239,232,219,.35);color:#f6f2ea}
+.whole-btn.ghost:hover{border-color:#f6f2ea}
+@media (max-width:880px){
+  .whole-grid{grid-template-columns:1fr}
+  .whole-contact{flex-direction:column;align-items:flex-start}
+}
+
 /* ---------- cafe ---------- */
 .cafe-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(24px,4vw,60px);align-items:start}
 .cafe-photo{position:relative;overflow:hidden;background:#ddd5c7}
@@ -392,6 +434,7 @@ body.nav-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45d
     <nav class="nav" id="nav" aria-label="주요 메뉴">
       <a href="#about">가게</a>
       <a href="#store">원두</a>
+      <a href="#wholesale">원두 납품</a>
       <a href="#cafe">매장</a>
       <a href="#menu">메뉴</a>
       <a href="#visit">오시는 길</a>
@@ -622,6 +665,113 @@ body.nav-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45d
     </div>
   </section>
 
+  <!-- LINEUP -->
+  <section class="sec lineup" id="beans" aria-labelledby="beansTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="t">
+          <p class="eyebrow">Beans · 원두 라인업</p>
+          <h2 id="beansTitle">세 가지 원두</h2>
+          <p class="sub">배합과 맛을 먼저 보시면 고르기 쉽습니다. 어떤 걸 고를지 모르겠으면 평소에 드시던 맛을 말씀해 주세요.</p>
+        </div>
+        <a class="arrow-link" href="https://smartstore.naver.com/stayalivecoffee" target="_blank" rel="noopener">원두 구매 <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="lineup-list">
+
+        <article class="lineup-row">
+          <span class="lineup-num">01</span>
+          <div class="lineup-name">
+            <p class="flag">데일리</p>
+            <h3>DUKSO BLEND</h3>
+            <p class="ko">덕소 블랜드</p>
+          </div>
+          <div class="lineup-blend">
+            <span class="k">Blend</span>
+            <p>브라질 60% · 과테말라 25% · 콜롬비아 15%</p>
+          </div>
+          <p class="lineup-note">구운 아몬드의 고소함과 카카오의 달콤 쌉싸름한 여운이 어우러지는, 매일 마시기 좋은 데일리 블랜드.</p>
+        </article>
+
+        <article class="lineup-row">
+          <span class="lineup-num">02</span>
+          <div class="lineup-name">
+            <p class="flag">시그니처</p>
+            <h3>NANAPARK BLEND</h3>
+            <p class="ko">나나파크 블랜드</p>
+          </div>
+          <div class="lineup-blend">
+            <span class="k">Blend</span>
+            <p>에티오피아 워시드 75% · 내추럴 25%</p>
+          </div>
+          <p class="lineup-note">은은한 꽃향과 포도·블루베리의 상큼함, 깔끔한 여운이 살아 있는 시그니처 블랜드.</p>
+        </article>
+
+        <article class="lineup-row">
+          <span class="lineup-num">03</span>
+          <div class="lineup-name">
+            <p class="flag">디카페인</p>
+            <h3>DECAF BLEND</h3>
+            <p class="ko">디카페인 블랜드</p>
+          </div>
+          <div class="lineup-blend">
+            <span class="k">Blend</span>
+            <p>브라질 100%</p>
+          </div>
+          <p class="lineup-note">카페인만 덜어내고 고소함과 단맛을 살려, 늦은 오후에도 부담 없이 즐기는 편안한 커피.</p>
+        </article>
+
+      </div>
+
+      <div class="lineup-foot">
+        <p>분쇄는 홀빈·핸드드립·에스프레소·더치커피·모카포트 중에서 고르실 수 있습니다. 200g부터 1kg까지 있습니다.</p>
+        <a href="#wholesale">카페·사무실 납품 안내 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHOLESALE -->
+  <section class="sec wholesale" id="wholesale">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="t">
+          <p class="eyebrow">Wholesale · 원두 납품</p>
+          <h2>카페와 사무실로<br>보내는 원두</h2>
+          <p class="sub">매장에서 쓰는 원두를 카페와 사무실에도 보냅니다. 쓰시는 양과 추출 방식이 아직 정해져 있지 않아도 괜찮습니다. 지금 어떤 커피를 쓰고 계신지 알려 주시면 거기서부터 맞춰 가겠습니다.</p>
+        </div>
+        <a class="arrow-link" href="tel:0315766646">031-576-6646 <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="whole-grid">
+        <article class="whole-block">
+          <p class="k">Partnership</p>
+          <h3>카페·사무실 납품</h3>
+          <p>카페, 사무실, 매장에서 원두를 정기적으로 쓰고 싶으시면 연락 주세요. 하루에 몇 잔 내리시는지, 에스프레소인지 핸드드립인지에 따라 원두와 분쇄를 다르게 맞춰 드립니다.</p>
+          <p>보내는 양과 주기는 쓰시는 속도에 맞춰 정하시면 됩니다. 납품 단위와 배송 일정도 그때 함께 이야기합니다.</p>
+        </article>
+
+        <article class="whole-block">
+          <p class="k">Sample &amp; Consulting</p>
+          <h3>샘플·상담</h3>
+          <p>매장 콘셉트와 추출 환경에 맞는 원두를 함께 고릅니다. 새 원두가 들어오면 매장에서 먼저 맛을 보고 고르는 것과 같은 순서입니다.</p>
+          <p>먼저 맛을 보고 정하고 싶으시면 샘플 테스트를 해 볼 수 있습니다. 원두를 소량으로 보내 드리니, 쓰실 방식대로 내려 보시고 정하시면 됩니다.</p>
+        </article>
+      </div>
+
+      <div class="whole-contact">
+        <div>
+          <p class="k">Contact</p>
+          <p class="lead">납품·샘플 테스트 문의</p>
+          <p class="note">매장 운영 중에는 전화를 바로 받지 못할 수 있습니다. 그럴 때는 인스타그램 DM으로 남겨 주세요.</p>
+        </div>
+        <div class="whole-btns">
+          <a class="whole-btn" href="tel:0315766646">전화 031-576-6646 <span aria-hidden="true">→</span></a>
+          <a class="whole-btn ghost" href="https://www.instagram.com/stayalive.coffee/" target="_blank" rel="noopener">인스타그램 DM <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CAFE -->
   <section class="sec cafe" id="cafe">
     <div class="wrap">
@@ -825,6 +975,7 @@ body.nav-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45d
           <li><a href="#cafe">매장</a></li>
           <li><a href="#menu">메뉴</a></li>
           <li><a href="#visit">오시는 길</a></li>
+          <li><a href="#wholesale">원두 납품</a></li>
         </ul>
       </div>
       <div class="foot-col">
@@ -842,6 +993,7 @@ body.nav-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45d
       <span>© 2026 Stay Alive Coffee Roasters. All rights reserved.</span>
       <span class="links">
         <a href="#visit">매장 안내</a>
+        <a href="#wholesale">원두 납품</a>
         <a href="https://smartstore.naver.com/stayalivecoffee" target="_blank" rel="noopener">스마트스토어</a>
       </span>
     </div>
