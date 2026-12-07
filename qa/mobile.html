@@ -13,7 +13,7 @@
 <div class="shell"><iframe id="f" src="/stayalivecoffee/" title="mobile preview"></iframe></div>
 <script>
   var h = location.hash.replace('#','');
-  if (h) document.getElementById('f').src = '/stayalivecoffee/#' + h;
+  document.getElementById('f').src = '/stayalivecoffee/?qa=' + Date.now() + (h ? '#' + h : '');
 </script>
 </body>
 </html>
